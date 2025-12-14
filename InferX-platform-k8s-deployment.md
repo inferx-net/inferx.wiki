@@ -1,5 +1,5 @@
 # System Requirement
-* OS: Linux Kernel > 5.8.0, it has been tested in Ubuntu 20.04 and 22.4
+* OS: Linux Kernel > 5.8.0, it has been tested in Ubuntu 20.04, 22.4 and 24.04
 * Processor: X86-64/Amd64
 * Docker: > 17.09.0
 * KVM: bare metal or VM with nested virtualization, Enable virtualization technology in BIOS (Usually in Security tab of BIOS)
