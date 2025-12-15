@@ -9,10 +9,9 @@
 There are following container images:
   1. inferx/inferx_dashboard:v0.1.5.beat38: The inferx webui dashboard. 
   2. inferx/inferx_platform:v0.1.5.beta38: The inferx platform services such as rest api gateway,scheduler, etc.
-  3. inferx/spdk-container:v0.1.5.beta38: Optional. This is simple wrapper of https://spdk.io/. It is only needed when using InferX blob store. 
-  4. quay.io/keycloak/keycloak:latest: Keycloak image which used for Authentication.
-  5. postgres:14.5: Standard postgres container. It stores inferx audit log, secret and keycloak configuration
-  6. quay.io/coreos/etcd:v3.5.13: Inferx configurations such as tenant, namespace and model functions. 
+  3. quay.io/keycloak/keycloak:latest: Keycloak image which used for Authentication.
+  4. postgres:14.5: Standard postgres container. It stores inferx audit log, secret and keycloak configuration
+  5. quay.io/coreos/etcd:v3.5.13: Inferx configurations such as tenant, namespace and model functions. 
 # Kube cluster setup steps
 0. Set up k3s cluster (skip if cluster is already set up)
 ```sh
