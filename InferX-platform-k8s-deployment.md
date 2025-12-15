@@ -7,9 +7,9 @@
 * Cuda: >= 12.5
 * Kubenetes: K8S or K3S
 There are following container images:
-  1. inferx/inferx_dashboard:v0.1.3: The inferx webui dashboard. 
-  2. inferx/inferx_one:v0.1.3: The inferx platform services such as rest api gateway,scheduler, etc.
-  3. inferx/spdk-container:v0.1.3: Optional. This is simple wrapper of https://spdk.io/. It is only needed when using InferX blob store. 
+  1. inferx/inferx_dashboard:v0.1.5.beat38: The inferx webui dashboard. 
+  2. inferx/inferx_platform:v0.1.5.beta38: The inferx platform services such as rest api gateway,scheduler, etc.
+  3. inferx/spdk-container:v0.1.5.beta38: Optional. This is simple wrapper of https://spdk.io/. It is only needed when using InferX blob store. 
   4. quay.io/keycloak/keycloak:latest: Keycloak image which used for Authentication.
   5. postgres:14.5: Standard postgres container. It stores inferx audit log, secret and keycloak configuration
   6. quay.io/coreos/etcd:v3.5.13: Inferx configurations such as tenant, namespace and model functions. 
@@ -24,7 +24,7 @@ kubectl label node <NodeName>-precision-7960-tower inferx_nodeType=inferx_file -
 git clone https://github.com/inferx-net/inferx.git
 cd inferx
 ```
-3. Adjust nodeagent parameters: update the k8s/nodeagent.yaml 
+3. Adjust nodeagent parameters: update the k8s/nodeagent.yaml and k8s/ixproxy.yaml
 
 3.1 Update memory size: the model container resources will be allocted fromt the nodeagent pod, please update the memory suitable size per node's memory size
           resources:
