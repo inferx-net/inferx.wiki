@@ -17,7 +17,7 @@ There are following container images:
 0. Set up k3s cluster (skip if cluster is already set up)
 ```sh
 curl -sfL https://get.k3s.io | sh -
-
+#install k3s cluster
 sudo apt-get update
 sudo apt-get install -y nvidia-container-toolkit
 sudo nvidia-ctk runtime configure --runtime=containerd
@@ -27,6 +27,8 @@ helm repo update
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 sudo chmod 555 /etc/rancher/k3s/k3s.yaml
 helm install --wait gpu-operator nvidia/gpu-operator   -n gpu-operator --create-namespace   --set driver.enabled=false
+
+#at this step describe node, "nvidia.com/gpu: {GPU count}" should show up in both Capacity and Allocatable section.
 ```
 1. Label the the GPU node <NodeName>
 ```sh
