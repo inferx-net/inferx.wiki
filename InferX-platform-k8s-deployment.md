@@ -12,7 +12,7 @@ There are following container images:
   3. quay.io/keycloak/keycloak:latest: Keycloak image which used for Authentication.
   4. postgres:14.5: Standard postgres container. It stores inferx audit log, secret and keycloak configuration
   5. quay.io/coreos/etcd:v3.5.13: Inferx configurations such as tenant, namespace and model functions. 
-# Kube cluster setup steps
+# Deploy InferX services
 0. Set up k3s cluster (skip if cluster is already set up)
 ```sh
 curl -sfL https://get.k3s.io | sh -
