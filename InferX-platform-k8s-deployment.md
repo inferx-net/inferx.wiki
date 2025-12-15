@@ -15,7 +15,7 @@ There are following container images:
   6. quay.io/coreos/etcd:v3.5.13: Inferx configurations such as tenant, namespace and model functions. 
 # Kube cluster setup steps
 0. Set up k3s cluster (skip if cluster is already set up)
-'''sh
+```sh
 curl -sfL https://get.k3s.io | sh -
 
 sudo apt-get update
@@ -27,12 +27,7 @@ helm repo update
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 sudo chmod 555 /etc/rancher/k3s/k3s.yaml
 helm install --wait gpu-operator nvidia/gpu-operator   -n gpu-operator --create-namespace   --set driver.enabled=false
-
-
-
-
-
-'''
+```
 1. Label the the GPU node <NodeName>
 ```sh
 kubectl label node <NodeName> inferx_storage=data --overwrite
