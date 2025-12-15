@@ -63,8 +63,11 @@ make runkblob
 
 5. Check the website http://<nodeip>:31250/demo/
 
-# Submit models
-
+# Deploy models
+0. Use following command to download model (replace Qwen/Qwen2.5-Coder-1.5B-Instruct with the model you want to deploy)
+```sh
+sudo docker run --rm --network host -v /opt/inferx/cache:/models     inferx/inferx_hfdownload:v0.1.0 Qwen/Qwen2.5-Coder-1.5B-Instruct
+```
 1. setup enviroment variable
 ```sh
 export INFX_GATEWAY_URL="http://localhost:31501" # the inferx_one expose 31501 as the node port 
