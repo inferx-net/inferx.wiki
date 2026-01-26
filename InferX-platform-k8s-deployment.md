@@ -39,7 +39,7 @@ sudo systemctl restart k3s
 1. Label the the GPU node <NodeName>
 ```sh
 kubectl label node <NodeName> inferx_storage=data --overwrite
-kubectl label node <NodeName>-precision-7960-tower inferx_nodeType=inferx_file --overwrite
+kubectl label node <NodeName> inferx_nodeType=inferx_file --overwrite
 ```
 2. clone inferx repo:
 ```sh
