@@ -21,11 +21,18 @@ sudo apt-get update
 sudo apt-get install -y nvidia-container-toolkit
 sudo nvidia-ctk runtime configure --runtime=containerd
 
+if ! command -v helm &> /dev/null; then
+  echo "[+] Installing Helm..."
+  curl https://raw.githubusercontent.com/helm/helm/master/scripts/get-helm-3 | bash
+fi
+
 helm repo add nvidia https://nvidia.github.io/gpu-operator
 helm repo update
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
 sudo chmod 555 /etc/rancher/k3s/k3s.yaml
 helm install --wait gpu-operator nvidia/gpu-operator   -n gpu-operator --create-namespace   --set driver.enabled=false
+
+sudo systemctl restart k3s
 
 #at this step describe node, "nvidia.com/gpu: {GPU count}" should show up in both Capacity and Allocatable section.
 ```
